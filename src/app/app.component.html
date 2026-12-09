@@ -22,26 +22,30 @@
                         </nav>
                     </div>
                     <div class="consultation-box">
-                        <button class="redirect-to-consultation-btn primary-button">
-                            Консультация
-                        </button>
-                        <button
-                            type="button"
-                            class="timer-btn primary-button"
-                            (click)="toggleTimer()"
-                        >
-                            {{ isTimerVisible ? 'Скрыть таймер' : 'Показать таймер' }}
-                        </button>
-                        <span *ngIf="isTimerVisible" class="header-timer white-text fs-14">{{
-                            currentDateTime
-                        }}</span>
-                    </div>
-                    <div class="header-counter">
-                        <button type="button" (click)="increment()">+</button>
-                        <span>{{ clickCount }}</span>
-                        <button type="button" (click)="decrement()" [disabled]="clickCount === 0">
-                            -
-                        </button>
+                        <div class="consultation-box__buttons">
+                            <button class="redirect-to-consultation-btn primary-button" (click)="onConsultationClick()">
+                                Консультация
+                            </button>
+                            <button
+                                type="button"
+                                class="timer-or-counter-btn primary-button"
+                                (click)="toggleTimer()"
+                            >
+                                {{ isTimerVisible ? 'Показать счётчик' : 'Показать таймер' }}
+                            </button>
+                        </div>
+                        <span *ngIf="isTimerVisible ; else counterBlock" class="header-timer white-text fs-14">
+                            {{
+                                currentDateTime
+                            }}
+                        </span>
+                        <ng-template #counterBlock>
+                            <div class="counter-box header-timer">
+                                <button type="button" (click)="increment()">+</button>
+                                <span>{{ clickCount }}</span>
+                                <button type="button" (click)="decrement()">-</button>
+                            </div>
+                        </ng-template>
                     </div>
                 </div>
             </div>
@@ -69,15 +73,12 @@
                     >
                 </div>
                 <div class="filter-field">
-                    <select
+                    <input
+                        type="date"
                         [(ngModel)]="selectedDate"
                         name="tour-date"
-                        class="filter-select select-date white-text bold fs-16"
-                    >
-                        <option value="" disabled selected hidden>Дата похода</option>
-                        <option value="2026-06-01">1 июня 2026</option>
-                        <option value="2026-06-15">15 июня 2026</option>
-                    </select>
+                        class="filter-select select-date date-input white-text bold fs-16"
+                    />
                     <label for="tour-date" class="white-text fs-14 tour-prompt">укажите дату</label>
                 </div>
                 <div class="filter-field">
@@ -150,7 +151,7 @@
                     Hampden-Sydney, штат Вирджиния, взял одно из самых странных слов в Lorem Ipsum,
                     "consectetur"и занялся его поисками в классической латинской литературе.</span
                 >
-                <button class="big-button tour-program-btn white-text fs-16 bold">
+                <button class="big-button tour-program-btn white-text fs-16 bold" (click)="onTourProgramClick()">
                     Программа тура
                 </button>
             </div>
@@ -203,7 +204,7 @@
                 </div>
             </div>
 
-            <button class="big-button program-price-btn white-text fs-16 bold">
+            <button class="big-button program-price-btn white-text fs-16 bold" (click)="onProgramPriceClick()">
                 Стоимость программ
             </button>
         </div>
@@ -214,4 +215,118 @@
             <img src="/images/tour-image4.jpg" alt="" class="tour-image tour-image-4" />
         </div>
     </div>
+    <section class="popularPaths">
+        <div class="popularPaths-title">
+            <h2 class="title-up-destription">по версии отдыхающих</h2>
+            <h1>Популярные направления</h1>
+        </div>
+        <div class="popularPaths-proposal">
+            @for (popularPath of popularPaths; track popularPath.id) {
+                <div class="popular-card">
+                    <img
+                        [src]="'/images/popular-paths-img/' + popularPath.photo + '.png'"
+                        alt=""
+                        class="popular-paths-img"
+                    />
+                    <div class="popular-card__ranking">
+                        <svg
+                            width="20"
+                            height="20"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg"
+                        >
+                            <path
+                                d="M12 2.5L14.9 8.4L21.4 9.3L16.7 13.9L17.8 20.4L12 17.3L6.2 20.4L7.3 13.9L2.6 9.3L9.1 8.4L12 2.5Z"
+                                fill="#F5C33B"
+                                stroke="#F5C33B"
+                                stroke-width="2"
+                                stroke-linejoin="round"
+                            />
+                        </svg>
+                        <span>{{ popularPath.stars }}</span>
+                    </div>
+                    <div class="popular-card__overlay">
+                        <div class="popular-card__info">
+                            <h3 class="popular-card__title white-text fs-24 bold">
+                                {{ popularPath.title }}
+                            </h3>
+                            <p class="popular-card__description white-text fs-14 min-bold">
+                                {{ popularPath.description }}
+                            </p>
+                        </div>
+                        <div class="popular-card__price">
+                            <span class="popular-card__price white-text fs-24 bold">{{
+                                popularPath.price
+                            }}</span>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
+
+    <section class="tour-blogs">
+        <button class="big-button rating-directions-btn white-text fs-16 bold" (click)="onRatingDirectionsClick()">
+            Рейтинг направлений
+        </button>
+        <div class="tour-blogs__title">
+            <h2 class="title-up-destription">делимся впечатлениями</h2>
+            <h1>Блог о путешествиях</h1>
+        </div>
+        <div class="tour-blogs__proposal">
+            @for (tourBlog of tourBlogs; track tourBlog.id) {
+                <div class="tour-blogs__card">
+                    <img
+                        [src]="'images/tour-blogs-img/' + tourBlog.photo + '.png'"
+                        alt=""
+                        class="tour-blogs-img"
+                    />
+                    <div class="tour-blogs__overlay">
+                        <h3 class="tour-blogs__title fs-24 bold">
+                            {{ tourBlog.title }}
+                        </h3>
+                        <p class="tour-blogs__description fs-14 min-bold">
+                            {{ tourBlog.description }}
+                        </p>
+                        <div class="tour-blogs__footer">
+                            <p class="tour-blogs__date bold fs-14">
+                                {{ tourBlog.date }}
+                            </p>
+                            <a href="#" class="tour-blogs__link bold fs-14">читать статью</a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </section>
 </ng-container>
+
+
+<div class="toast-stack" *ngIf="messageService.messages$ | async as messages">
+    @for (item of messages; track item.id) {
+        <ng-container
+            *ngTemplateOutlet="messageTpl; context: { $implicit: item }"
+        ></ng-container>
+    }
+</div>
+
+<ng-template #messageTpl let-msg>
+    <div class="toast-card" [ngClass]="'toast-card--' + msg.type">
+        <div class="toast-card__icon" aria-hidden="true">✉</div>
+
+        <div class="toast-card__body">
+            <div class="toast-card__title">{{ msg.type | titlecase }}</div>
+            <div class="toast-card__content">{{ msg.content }}</div>
+        </div>
+
+        <button
+            type="button"
+            class="toast-card__close"
+            (click)="messageService.closeMessage(msg.id)"
+            aria-label="Закрыть"
+        >
+            ×
+        </button>
+    </div>
+</ng-template>

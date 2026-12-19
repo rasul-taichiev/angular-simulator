@@ -59,7 +59,7 @@
             flex-direction: row;
             align-items: center; // или flex-end, если нужно выровнять по правому краю кнопки
             gap: 10px;
-            .consultation-box__buttons{
+            .consultation-box__buttons {
                 display: flex;
                 flex-direction: column;
                 gap: 10px;
@@ -70,7 +70,7 @@
                     width: 158px;
                 }
             }
-            .header-timer{
+            .header-timer {
                 position: absolute;
                 left: calc(100% + 12px);
                 top: 50%;
@@ -228,9 +228,9 @@
 }
 
 .select-date {
-    padding: 0 14px;   // внутренние отступы
+    padding: 0 14px; // внутренние отступы
     box-sizing: border-box;
-    appearance: none;  // убирает часть стандартных стилей браузера
+    appearance: none; // убирает часть стандартных стилей браузера
     -webkit-appearance: none;
     width: 270px;
     height: 52px;
@@ -446,7 +446,6 @@
     }
 }
 
-
 .popularPaths {
     font-family: 'Nunito Sans', sans-serif;
     width: 100%;
@@ -456,8 +455,7 @@
     flex-direction: column;
     h1,
     h2,
-    span 
-    {
+    span {
         margin: 0;
     }
     &-title {
@@ -496,8 +494,7 @@
                 backdrop-filter: blur(20px);
                 -webkit-backdrop-filter: blur(20px);
                 z-index: 2;
-                background: rgba(255, 255, 255, 0.45)
-        
+                background: rgba(255, 255, 255, 0.45);
             }
             .popular-card__overlay {
                 position: absolute;
@@ -513,21 +510,21 @@
                 flex-direction: row;
                 align-items: center;
                 padding: 20px 28px;
-                .popular-card__info{
+                .popular-card__info {
                     flex: 1;
                     min-width: 0;
-                    .popular-card__title{
+                    .popular-card__title {
                         width: 100%;
                         margin: 0 0 0 0;
                         line-height: 120%;
                     }
-                    .popular-card__description{
+                    .popular-card__description {
                         width: 100%;
                         margin: 0 0 0 0;
                         line-height: 18px;
                     }
                 }
-                .popular-card__price{
+                .popular-card__price {
                     padding: 10px;
                     backdrop-filter: blur(12px);
                     -webkit-backdrop-filter: blur(16px);
@@ -538,21 +535,19 @@
             .popular-paths-img {
                 width: 380px;
                 height: 500px;
-
             }
-
         }
     }
 }
 
-.tour-blogs{
+.tour-blogs {
     background-color: #f3f5f4;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
     align-items: center;
- 
-    .rating-directions-btn{
+
+    .rating-directions-btn {
         margin-top: 27px;
         width: 244px;
         background-color: var(--secondary-color);
@@ -562,7 +557,7 @@
         white-space: nowrap;
         font-weight: 600;
     }
-    .tour-blogs__title{
+    .tour-blogs__title {
         margin-top: 180px;
         margin-bottom: 40px;
         display: flex;
@@ -570,16 +565,16 @@
         gap: 8px;
         align-items: center;
     }
-    .tour-blogs__proposal{
+    .tour-blogs__proposal {
         width: 1180px;
         height: 648px;
         display: flex;
         flex-direction: row;
         gap: 20px;
         flex-wrap: wrap;
-        color: #18121E;
+        color: #18121e;
         margin-bottom: 23px;
-        .tour-blogs__card{
+        .tour-blogs__card {
             width: 580px;
             height: 312px;
             background-color: #fff;
@@ -601,7 +596,7 @@
                 width: 294px;
                 height: 280px;
                 line-height: 20px;
-                .tour-blogs__title{
+                .tour-blogs__title {
                     margin: 0 0 0 0;
                     margin-top: 16px;
                     margin-bottom: 24px;
@@ -609,112 +604,244 @@
                     width: 100%;
                     line-height: 32px;
                 }
-                .tour-blogs__description{
+                .tour-blogs__description {
                     margin: 0;
                     text-align: justify;
                     width: 100%;
-                    
                 }
-                .tour-blogs__footer{
+                .tour-blogs__footer {
                     margin-top: auto;
                     width: 100%;
                     display: flex;
                     justify-content: space-between;
                     align-items: center;
-                    .tour-blogs__date{
+                    .tour-blogs__date {
                         color: var(--yellow-color);
                     }
                 }
-                
             }
         }
     }
 }
 
 
-.toast-stack {
-  position: fixed;
-  top: 24px;
-  right: 24px;
-  z-index: 9999;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  width: 320px;
-  max-width: calc(100vw - 32px);
-  pointer-events: none;
-}
 
-.toast-card {
-  pointer-events: auto;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
-  border-radius: 8px;
-  background-color: rgba(38, 46, 56, 0.9);
-  backdrop-filter: blur(6px);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  color: #ffffff;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
-  animation: toastSlideIn 0.2s ease-out;
-
-  &__icon {
-    font-size: 20px;
-    line-height: 1;
-    color: rgba(255, 255, 255, 0.78);
-    flex-shrink: 0;
-  }
-
-  &__body {
-    flex: 1;
-    min-width: 0;
-  }
-
-  &__title {
-    font-size: 13px;
-    font-weight: 700;
-    line-height: 1.25;
-    margin-bottom: 2px;
-  }
-
-  &__content {
-    font-size: 12px;
-    color: rgba(255, 255, 255, 0.85);
-    line-height: 1.25;
-  }
-
-  &__close {
-    width: 18px;
-    height: 18px;
-    padding: 0;
-    border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.55);
-    background: transparent;
-    color: rgba(255, 255, 255, 0.88);
-    font-size: 12px;
-    line-height: 1;
-    display: inline-flex;
-    align-items: center;
+.photo-report {
+    font-family: 'Nunito Sans', sans-serif;
+    display: flex;
     justify-content: center;
-    cursor: pointer;
-    flex-shrink: 0;
-    align-self: flex-start;
-
-    &:hover {
-      background-color: rgba(255, 255, 255, 0.16);
-      color: #ffffff;
+    flex-direction: column;
+    align-items: center;
+    .other-materials-btn {
+        margin-top: 27px;
+        width: 244px;
+        background-color: var(--secondary-color);
+        line-height: 20px;
+        border: none;
+        font-family: 'Nunito Sans', sans-serif;
+        white-space: nowrap;
+        font-weight: 600;
     }
-  }
+    .title-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        margin-top: 180px;
+        margin-bottom: 40px;
+        gap: 8px;
+        h1,
+        h2 {
+            margin: 0;
+        }
+    }
+    .photo-report__images {
+        width: 1180px;
+        height: 520px;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+    .our-pinterest-btn {
+        margin-top: 50px;
+        margin-bottom: 100px;
+        width: 178px;
+        background-color: var(--secondary-color);
+        line-height: 20px;
+        border: none;
+        font-family: 'Nunito Sans', sans-serif;
+        white-space: nowrap;
+        font-weight: 600;
+        text-align: center;
+    }
 }
 
-@keyframes toastSlideIn {
-  from {
-    opacity: 0;
-    transform: translateX(16px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+.section-footer {
+    width: 100%;
+    height: 66px;
+    background-color: #18121e;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    .footer-texts {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        width: 1180px;
+        span {
+            margin: 0;
+            line-height: 18px;
+            letter-spacing: 0%;
+        }
+        color: var(--white-color);
+    }
+}
+
+.company-section {
+    background-color: var(--secondary-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: auto;
+    color: var(--white-color);
+    h4,
+    span,
+    p,
+    a {
+        margin: 0;
+    }
+    .company-container {
+        width: 1180px;
+        height: 263px;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-top: 170px;
+        margin-bottom: 80px;
+        .company-info-wrapper {
+            width: 480px;
+            .company-title-wrapper {
+                margin-bottom: 17px;
+                line-height: 24px;
+                letter-spacing: 0%;
+            }
+            .company-description {
+                margin-bottom: 80px;
+                line-height: 20px;
+                letter-spacing: 0%;
+            }
+            .company-contacts {
+                display: flex;
+                gap: 24px;
+                margin-bottom: 32px;
+                a {
+                    text-decoration: underline;
+                    color: var(--white-color);
+                    line-height: 18px;
+                }
+            }
+            .company-social-contacts {
+                display: flex;
+                gap: 16px;
+            }
+        }
+        .company-services {
+            width: 280px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            .company-links {
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+                a {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 8px;
+                    text-decoration: none;
+                    color: var(--white-color);
+                    line-height: 18px;
+                }
+                a::before {
+                    display: inline-block;
+                    content: '';
+                    width: 6px;
+                    height: 6px;
+                    border-top: 2px solid var(--white-color);
+                    border-right: 2px solid var(--white-color);
+                    transform: rotate(45deg);
+                }
+            }
+        }
+    }
+}
+
+.company-middle-footer {
+    max-width: 1180px;
+    width: 100%;
+    margin: 0 auto -90px;
+    padding: 40px 60px;
+    background-color: #fafafa;
+    border-radius: 6px;
+    box-shadow: 0 12px 32px 4px rgba(0, 0, 0, 0.14);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+
+    position: relative;
+    z-index: 5; /* поднимает карточку поверх нижней секции */
+    box-sizing: border-box;
+    h1,
+    h2 {
+        margin: 0;
+    }
+    &-title {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .company-subscribe-title {
+        display: flex;
+        flex-direction: column;
+        .company-enter-gmail {
+            display: flex;
+            flex-direction: row;
+            gap: 16px;
+            .company-input-group {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                .company-input-gmail {
+                    width: 280px;
+                    height: 44px;
+                    text-align: start;
+                    padding-left: 18px;
+                    border: none;
+                    background-color: #f3f5f4;
+                }
+            }
+            .subscribe-to-news-btn {
+                display: inline-flex;
+                align-items: center; /* по вертикали */
+                justify-content: center; /* по горизонтали */
+                width: 244px;
+                background-color: var(--secondary-color);
+                line-height: 20px;
+                border: none;
+                border-radius: 4px;
+                height: 44px;
+                font-family: 'Nunito Sans', sans-serif;
+                white-space: nowrap;
+                font-weight: 600;
+                font-size: 16px;
+                text-align: center;
+                align-self: flex-end;
+            }
+        }
+    }
 }

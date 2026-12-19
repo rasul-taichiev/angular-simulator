@@ -40,6 +40,23 @@ export class MessageService {
         
         this.messagesSubject.next(filtered);
     }
+
+    public showWarn(content: string): void{
+        this.addMessage(MessageType.Warn, content)
+    }
+
+    public showInfo(content: string): void{
+        this.addMessage(MessageType.Info, content)
+    }
+
+    public showError(content: string): void{
+        this.addMessage(MessageType.Error, content)
+    }
+
+    public showSuccess(content: string): void{
+        this.addMessage(MessageType.Success, content)
+    }
+    
 }
 
 

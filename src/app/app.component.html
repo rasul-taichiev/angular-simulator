@@ -303,30 +303,104 @@
 </ng-container>
 
 
-<div class="toast-stack" *ngIf="messageService.messages$ | async as messages">
-    @for (item of messages; track item.id) {
-        <ng-container
-            *ngTemplateOutlet="messageTpl; context: { $implicit: item }"
-        ></ng-container>
-    }
-</div>
-
-<ng-template #messageTpl let-msg>
-    <div class="toast-card" [ngClass]="'toast-card--' + msg.type">
-        <div class="toast-card__icon" aria-hidden="true">✉</div>
-
-        <div class="toast-card__body">
-            <div class="toast-card__title">{{ msg.type | titlecase }}</div>
-            <div class="toast-card__content">{{ msg.content }}</div>
-        </div>
-
-        <button
-            type="button"
-            class="toast-card__close"
-            (click)="messageService.closeMessage(msg.id)"
-            aria-label="Закрыть"
-        >
-            ×
-        </button>
+<section class="photo-report">
+    <button class = "big-button other-materials-btn white-text fs-16 semi-bold" >Другие материалы</button>
+    <div class="title-container">
+        <h2 class="title-up-destription">делимся впечатлениями</h2>
+        <h1>Блог о путешествиях</h1>
     </div>
-</ng-template>
+    <div class="photo-report__images">
+        <img src="/images/tour-report-img/balloon-location.png" width="580px" height="250px" alt="">
+        <img src="/images/tour-report-img/things-for-travel.png" width="280px" height="250px" alt="">
+        <img src="/images/tour-report-img/dubai-location.png" width="280px" height="250px" alt="">
+        <img src="/images/tour-report-img/beach-location.png" width="280px" height="250px" alt="">
+        <img src="/images/tour-report-img/canyon-location.png" width="580px" height="250px" alt="">
+        <img src="/images/tour-report-img/things-for-travel2.png" width="280px" height="250px" alt="">
+    </div>
+    <button class = "big-button our-pinterest-btn white-text fs-16 semi-bold" >Наш pinterest</button>
+</section>
+
+<footer class="company-middle-footer">
+    <div class="company-middle-footer-title">
+        <h2 class="title-up-destription">актуально</h2>
+        <h1>Получайте полезные рассылки о путешествиях</h1>
+    </div>
+    <div class="company-subscribe-title">
+        <div class = "company-enter-gmail">
+            <div class="company-input-group">
+                <label for="company-input-gmail" class="fs-16 semi-bold lh-20">Введите e-mail адрес</label>
+                <input type="gmail" class="company-input-gmail" placeholder="name@domain.com">
+            </div>
+            <button class = "big-button subscribe-to-news-btn white-text fs-16 semi-bold" >Подписаться на новости</button>
+        </div>
+        <p class="fs-14 semi-bold lh-18">подписываясь на новости, вы автоматически соглашаетесь с условиями обработки персональных данных и правилами рекламных рассылок</p>
+    </div>
+</footer>
+
+<section class="company-section">
+    <div class="company-container">
+        <div class="company-info-wrapper">
+            <h4 class="fs-20 bold company-title-wrapper">Компания «РумТибет»</h4>
+            <p class="company-description">Его корни уходят в один фрагмент классической латыни 45 года н.э., то есть более двух тысячелетий назад. Ричард МакКлинток, профессор латыни из колледжа Hampden-Sydney.</p>
+            <div class="company-contacts">
+                <a href="" class="company-gmail">info@domain.com</a>
+                <a href="" class="company-number">+7 (123) 456-78-90</a>
+            </div>
+            <div class="company-social-contacts">
+                <img src="/images/company-icons/telegram-icon.png" alt="" width="32px" height="32px">
+                <img src="/images/company-icons/vk-icon.png" alt="" width="32px" height="32px">
+                <img src="/images/company-icons/pinterest-icon.png" alt="" width="32px" height="32px">
+                <img src="/images/company-icons/skype-icon.png" alt="" width="32px" height="32px">
+            </div>
+        </div>
+        <div class="company-services">
+            <h4 class="fs-20 bold company-title-wrapper">Наши услуги</h4>
+            <nav class="company-links">
+                <a href="">Прогулки в горы летом</a>
+                <a href="">Зимние походы в горы</a>
+                <a href="">Посещение храмов в горах</a>
+                <a href="">Экстремальные виды туризма</a>
+                <a href="">Походы в джунглях Амазонии</a>
+                <a href="">Поездка в Африку</a>
+            </nav>
+        </div>
+        <div class="company-services">
+            <h4 class="fs-20 bold company-title-wrapper">Важно для путешествий</h4>
+            <nav class="company-links">
+                <a href="">Как собрать в долгий поход?</a>
+                <a href="">Жизненно важные предметы для похода</a>
+                <a href="">Медицинская страховка, гарантии безопасности</a>
+                <a href="">Если вы врач - загляните сюда</a>
+            </nav>
+        </div>
+    </div>
+</section>
+
+<footer class="section-footer">
+    <div class="footer-texts">
+        <span class="fs-14 semi-bold">ИП Константинопольский К.К., 2023</span>
+        <span class="fs-14 semi-bold">Политика обработки персональных данных</span>
+    </div>
+</footer>
+
+<app-header>
+
+</app-header>
+
+<router-outlet>
+</router-outlet>
+
+<app-footer></app-footer>
+
+<app-message></app-message>
+
+
+
+
+
+
+
+
+
+
+

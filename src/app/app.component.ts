@@ -9,10 +9,14 @@ import { MessageService } from '../services/message.service';
 import { MessageType } from '../enums/message-type.enum';
 import { Message } from './models/message.interface';
 import { StorageService } from '../services/storage.service';
+import { Router, RouterOutlet } from '@angular/router';
+import { FooterComponent } from './footer/footer.component';
+import { HeaderComponent } from './header/header.component';
+import { MessageComponent } from './message/message.component';
 
 @Component({
     selector: 'app-root',
-    imports: [CommonModule, FormsModule],
+    imports: [CommonModule, FormsModule, RouterOutlet, FooterComponent, HeaderComponent, MessageComponent],
     templateUrl: './app.component.html',
     styleUrl: './app.component.scss',
 })
@@ -33,6 +37,7 @@ export class AppComponent implements OnInit, OnDestroy {
     private loadingTimeoutId: ReturnType<typeof setTimeout> | null = null;
     protected readonly messageService = inject(MessageService);
     private readonly storageService = inject(StorageService);
+    router = inject(Router);
 
     constructor() {
         this.saveVisitCount();
@@ -155,22 +160,24 @@ export class AppComponent implements OnInit, OnDestroy {
     }
 
     protected onConsultationClick(): void {
-        this.messageService.addMessage(MessageType.Info, 'Заявка на консультацию открыта');
+        this.messageService.showInfo('Заявка на консультацию открыта');
     }
 
     protected onTourProgramClick(): void {
-        this.messageService.addMessage(MessageType.Success, 'Программа тура загружена');
+        this.messageService.showSuccess('Программа тура загружена');
     }
 
     protected onProgramPriceClick(): void {
-        this.messageService.addMessage(MessageType.Warn, 'Программа недоступна');
+        this.messageService.showWarn('Программа недоступна');
     }
 
     protected onRatingDirectionsClick(): void {
-        this.messageService.addMessage(MessageType.Success, 'Направления получены');
+        this.messageService.showSuccess('Направления получены');
     }
 
-
+    redirectToUsersPage() {
+        this.router.navigate(["/users"]);
+    }
 
     popularPaths: PopularPaths[] = [
         {

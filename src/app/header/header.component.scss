@@ -1,0 +1,11 @@
+.header-component {
+    display: flex;
+    justify-content: center;
+    flex-direction: row;
+    gap: 10px;
+    background-color: bisque;
+    a.active {
+        color: crimson;
+        font-weight: 700;
+    }
+}

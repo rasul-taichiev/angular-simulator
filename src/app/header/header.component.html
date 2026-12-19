@@ -1,0 +1,12 @@
+@for (navItem of navItems; track navItem.id) {
+    <nav class="header-component">
+        <a
+            [routerLink]="navItem.path"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: navItem.path === '' || navItem.path === '/' }"
+            class=""
+        >
+            {{ navItem.label }}
+    </a>
+    </nav>
+}

@@ -1,0 +1,23 @@
+@if (messageService.messages$ | async; as messages) {
+    <div class="toast-stack">
+        @for (msg of messages; track msg.id) {
+            <div class="toast-card" [class]="'toast-card--' + msg.type.toLowerCase()">
+                <div class="toast-card__icon" aria-hidden="true">✉</div>
+
+                <div class="toast-card__body">
+                    <div class="toast-card__title">{{ msg.type | titlecase }}</div>
+                    <div class="toast-card__content">{{ msg.content }}</div>
+                </div>
+
+                <button
+                    type="button"
+                    class="toast-card__close"
+                    (click)="messageService.closeMessage(msg.id)"
+                    aria-label="Закрыть"
+                >
+                    ×
+                </button>
+            </div>
+        }
+    </div>
+}

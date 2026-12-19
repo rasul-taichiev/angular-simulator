@@ -1,8 +1,14 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { differentColor } from '../enums/Color';
 import { Collection } from './collection';
 import { FormsModule } from '@angular/forms';
+import { PopularPaths } from '../PopularPaths';
+import { TourBlogs } from '../TourBlogs';
+import { MessageService } from '../services/message.service';
+import { MessageType } from '../enums/message-type.enum';
+import { Message } from './models/message.interface';
+import { StorageService } from '../services/storage.service';
 
 @Component({
     selector: 'app-root',
@@ -25,9 +31,11 @@ export class AppComponent implements OnInit, OnDestroy {
     public liveInputText: string = '';
     public isLoading: boolean = true;
     private loadingTimeoutId: ReturnType<typeof setTimeout> | null = null;
+    protected readonly messageService = inject(MessageService);
+    private readonly storageService = inject(StorageService);
 
     constructor() {
-        this.getVisitCount();
+        this.saveVisitCount();
     }
 
     public get isFormInvalid(): boolean {
@@ -54,9 +62,9 @@ export class AppComponent implements OnInit, OnDestroy {
             this.isLoading = false;
         }, 2000);
 
-        this.lastVisitDate = localStorage.getItem('lastVisit');
+        this.lastVisitDate = this.storageService.getItem<string>('lastVisit');
         const currentDate = new Date().toLocaleString();
-        localStorage.setItem('lastVisit', currentDate);
+        this.storageService.setItem('lastVisit', currentDate);
         // Вывод даты последнего визита
         console.log('Дата последнего визита:', this.lastVisitDate);
 
@@ -114,10 +122,10 @@ export class AppComponent implements OnInit, OnDestroy {
         return false;
     }
 
-    public getVisitCount() {
-        this.count = Number(localStorage.getItem('visitCount'));
+    public saveVisitCount() {
+        this.count = Number(this.storageService.getItem<string>('visitCount'));
         this.count++;
-        localStorage.setItem('visitCount', String(this.count));
+        this.storageService.setItem<string>('visitCount', String(this.count));
     }
 
     public updateDateTime(): void {
@@ -145,4 +153,82 @@ export class AppComponent implements OnInit, OnDestroy {
     public toggleTimer(): void {
         this.isTimerVisible = !this.isTimerVisible;
     }
+
+    protected onConsultationClick(): void {
+        this.messageService.addMessage(MessageType.Info, 'Заявка на консультацию открыта');
+    }
+
+    protected onTourProgramClick(): void {
+        this.messageService.addMessage(MessageType.Success, 'Программа тура загружена');
+    }
+
+    protected onProgramPriceClick(): void {
+        this.messageService.addMessage(MessageType.Warn, 'Программа недоступна');
+    }
+
+    protected onRatingDirectionsClick(): void {
+        this.messageService.addMessage(MessageType.Success, 'Направления получены');
+    }
+
+
+
+    popularPaths: PopularPaths[] = [
+        {
+            id: 1,
+            title: 'Озеро возле гор',
+            description: 'романтическое приключение',
+            price: '480 $',
+            photo: 'water-mountain',
+            stars: 4.9,
+        },
+        {
+            id: 2,
+            title: 'Ночь в горах',
+            description: 'в компании друзей',
+            price: '500 $',
+            photo: 'sky-mountain',
+            stars: 4.5,
+        },
+        {
+            id: 3,
+            title: 'Растяжка в горах',
+            description: 'для тех, кто забоится о себе',
+            price: '230 $',
+            photo: 'rock-mountain',
+            stars: 5.0,
+        },
+    ];
+
+    tourBlogs: TourBlogs[] = [
+        {
+            id: 1,
+            title: 'Красивая Италия, какая она в реальности?',
+            description:
+                'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации.',
+            date: '01/04/2023',
+            photo: 'tour-italy',
+        },
+        {
+            id: 2,
+            title: 'Долой сомнения! Весь мир открыт для вас!',
+            description:
+                'Для современного мира базовый вектор развития предполагает независимые способы реализации соответствующих условий активизации ... независимые способы реализации соответствующих...',
+            date: '01/04/2023',
+            photo: 'open-world',
+        },
+        {
+            id: 3,
+            title: 'Как подготовиться к путешествию в одиночку?',
+            description: 'Для современного мира базовый вектор развития предполагает.',
+            date: '01/04/2023',
+            photo: 'tour-prepare',
+        },
+        {
+            id: 4,
+            title: 'Индия ... летим?',
+            description: 'Для современного мира базовый.',
+            date: '01/04/2023',
+            photo: 'tour-india',
+        },
+    ];
 }
